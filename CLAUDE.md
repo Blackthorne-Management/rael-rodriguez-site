@@ -20,6 +20,7 @@ Read this first, every session (cloud or desk).
 - **Data and services (all inside the same Netlify site, no outside database):**
   - **Netlify Blobs**, store name `income-tracker`: categories and entries for the income tracker (`/tracker`, managed from `/admin`).
   - **Netlify Forms**, form name `coaching-inquiry`: the inquiry form on `coaching.html`. Email notifications for it are set up in the Netlify dashboard.
+  - **Netlify Forms**, form name `coaching-intake`: the client intake form and signed coaching agreement on `intake.html` (texted to new clients, not linked from any page). After submitting, visitors land on `intake.html?signed=1`, which shows a thank-you panel. Email notifications for it are set up in the Netlify dashboard.
   - **Secrets are Netlify environment variables**, set in the Netlify dashboard (Site configuration → Environment variables). They are not in any file: `ADMIN_PASSWORD`, `ADMIN_SESSION_SECRET`, `NETLIFY_API_TOKEN`, `SITE_ID`, `GOAL_AMOUNT`, `CHALLENGE_START_DATE`, `CHALLENGE_END_DATE`. Never write their values into the repo or into chat.
 
 ## Files that are NOT on GitHub on purpose
@@ -51,9 +52,9 @@ Kept out by `.gitignore`. The desk computer backs them up nightly to
   - Times are always America/New_York, whatever time zone the visitor is in.
   - During the schedule, **Twitch and YouTube both show Live together** (`platforms: ["twitch", "youtube"]`). Instagram was removed on purpose (Rael's request, 2026-10-08). Don't add it back or go to a single platform.
   - `live: "auto"` is the normal setting. `true` or `false` is only for a one-off extra or skipped stream, then it goes back to `"auto"`.
-- **Pages kept out of search engines:** `live.html`, `admin/`, and `tracker/admin.html` have `noindex, nofollow`. Keep it.
+- **Pages kept out of search engines:** `live.html`, `intake.html`, `admin/`, and `tracker/admin.html` have `noindex, nofollow`. Keep it.
 - **Income tracker storage:** in `netlify/functions/_shared/store.js`, `consistency: 'strong'` is left out on purpose because it breaks reads on Netlify. Don't add it back.
-- **Coaching form:** it has to keep `data-netlify="true"` and the `name="coaching-inquiry"` attribute, or Netlify stops collecting submissions.
+- **Coaching forms:** `coaching.html` (`name="coaching-inquiry"`) and `intake.html` (`name="coaching-intake"`) both have to keep `data-netlify="true"`, their `name` attribute, and the hidden `form-name` input, or Netlify stops collecting submissions.
 - **Placeholders removed on purpose:** the placeholder "Features" links on `content.html` were deliberately removed. Don't bring them back.
 - **The README is partly out of date.** Its "Still needs your real content" list includes things that are already done (headshot, LinkedIn, Features links), and it says `live.html` isn't linked, but `content.html` now links to it. Trust the current code over the README.
 
