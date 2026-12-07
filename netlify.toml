@@ -9,3 +9,16 @@
   from = "/api/*"
   to = "/.netlify/functions/:splat"
   status = 200
+
+# The client intake form lives at /coaching/intake (file: coaching/intake.html).
+# Send anyone with the old /intake.html link there.
+[[redirects]]
+  from = "/intake.html"
+  to = "/coaching/intake"
+  status = 301
+
+# Keep /coaching serving coaching.html now that a coaching/ folder exists too.
+[[redirects]]
+  from = "/coaching"
+  to = "/coaching.html"
+  status = 200
