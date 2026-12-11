@@ -13,8 +13,8 @@ Read this first, every session (cloud or desk).
 - **Source of truth:** GitHub, `Blackthorne-Management/rael-rodriguez-site` (private), branch `main`. Work on `main` unless Rael asks for a branch.
   - The old repo `keepingitrael-dev/rael-rodriguez-site` is a frozen backup (the git remote `rael-old` on the desk computer). Don't push to it.
 - **Hosting:** Netlify, under the **Blackthorne** Netlify account. The live address is https://raelrodriguez.com.
-  - The new Blackthorne site ID isn't recorded yet. Add it here once the site exists.
-  - The old site under Rael's own Netlify account (`6eeb842e-9c91-4e0b-a258-a2085c6b7417`) is being retired because it ran out of credits.
+  - Current site: **cozy-dusk-721c60** (team Blackthorne-Management), site ID `6f66c8c8-02d8-4568-9a34-aa55d1d16c81`. raelrodriguez.com is attached to it.
+  - The old site **dreamy-caramel-658d03** under Rael's own Netlify account (`6eeb842e-9c91-4e0b-a258-a2085c6b7417`) is being retired because it ran out of credits.
 - **How it deploys:** Netlify is connected to the GitHub repo and **auto-deploys when `main` is pushed**. Never deploy from the command line (`netlify deploy` etc.). Pushing to GitHub is the deploy.
 - **Build:** none. It's plain HTML/CSS/JS, and the publish folder is the repo root (see `netlify.toml`). The only server code is in `netlify/functions/`, and `/api/*` is routed to those functions.
 - **Data and services (all inside the same Netlify site, no outside database):**
